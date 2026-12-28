@@ -1,0 +1,23 @@
+
+name: My First GitHub Action
+
+on:
+  push:
+    branches:
+      - feature/first-github-action
+
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print welcome message
+        run: echo "Hello from GitHub Actions"
+
+      - name: Display current date
+        run: date
+
+      - name: Display runner operating system
+        run: echo "Running on Ubuntu"
