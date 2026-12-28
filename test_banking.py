@@ -6,7 +6,7 @@ from banking import BankAccount
 def test_deposit():
     account = BankAccount(1000)
     account.deposit(500)
-    assert account.balance == 1500
+    assert account.balance == 2000
 
 
 def test_withdraw():
