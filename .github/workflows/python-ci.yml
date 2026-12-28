@@ -5,20 +5,15 @@ on:
   push:
     branches:
       - feature/python-ci-automation
-
   pull_request:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
-
-  # Job 1: Validate Python syntax
   code-validation:
     name: Code Validation
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -31,11 +26,9 @@ jobs:
       - name: Validate Python files
         run: python -m compileall -q .
 
-  # Job 2: Check code quality
   code-quality:
     name: Code Quality
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -51,11 +44,9 @@ jobs:
       - name: Run Flake8
         run: python -m flake8 banking.py test_banking.py
 
-  # Job 3: Run automated tests
   automated-testing:
     name: Automated Testing
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -73,16 +64,13 @@ jobs:
       - name: Run Pytest
         run: python -m pytest -v
 
-  # Job 4: Build verification
   build-verification:
     name: Build Verification
     runs-on: ubuntu-latest
-
     needs:
       - code-validation
       - code-quality
       - automated-testing
-
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
