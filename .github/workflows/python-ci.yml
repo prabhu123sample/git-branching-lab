@@ -1,4 +1,3 @@
-```yaml
 name: Python Banking CI Pipeline
 
 on:
@@ -81,4 +80,3 @@ jobs:
           test -f test_banking.py
           test -f requirements.txt
           echo "Banking application build verification successful"
-```
