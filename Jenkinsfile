@@ -23,6 +23,21 @@ pipeline {
                 bat 'dir'
             }
         }
+        stage('Install Python Dependencies') {
+            steps {
+                echo 'Installing Python dependencies'
+                bat '"C:\\Users\\Prabhu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m pip install --upgrade pip'
+                bat '"C:\\Users\\Prabhu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m pip install -r requirements.txt'
+            }
+        }
+
+        stage('Automated Testing') {
+            steps {
+                echo 'Running Banking Application automated tests'
+                bat '"C:\\Users\\Prabhu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m pytest -v'
+            }
+        }
+
     }
 
     post {
