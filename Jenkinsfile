@@ -9,6 +9,11 @@ pipeline {
                 echo 'Starting Python Banking Application CI'
             }
         }
+        stage('Check Python 3.12') {
+            steps {
+                 bat '"C:\\Users\\Prabhu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
+            }
+        }
 
         stage('Verify Source Code') {
             steps {
