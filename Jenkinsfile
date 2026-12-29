@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -9,9 +10,10 @@ pipeline {
                 echo 'Starting Python Banking Application CI'
             }
         }
+
         stage('Check Python 3.12') {
             steps {
-                 bat '"C:\\Users\\Prabhu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
+                bat '"C:\\Users\\Prabhu\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
             }
         }
 
@@ -19,17 +21,6 @@ pipeline {
             steps {
                 bat 'echo Checking Banking Application'
                 bat 'dir'
-            }
-        }
-
-        stage('Check Python Environment') {
-            steps {
-                echo 'Checking Python installation on Jenkins agent'
-
-                bat 'whoami'
-                bat 'where python'
-                bat 'python --version'
-                bat 'python -m pip --version'
             }
         }
     }
